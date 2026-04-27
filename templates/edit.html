@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Book - {{ book.title }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+    
+    <h2 class="mb-4 text-warning">✏️ Edit Book Details</h2>
+
+    <div class="card shadow-sm" style="max-width: 600px;">
+        <div class="card-body">
+            <form action="/edit/{{ book.id }}" method="POST">
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Book Title</label>
+                    <input type="text" name="title" class="form-control" value="{{ book.title }}" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Author</label>
+                    <input type="text" name="author" class="form-control" value="{{ book.author }}" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Price ($)</label>
+                    <input type="number" step="0.01" name="price" class="form-control" value="{{ book.price }}" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Stock Quantity</label>
+                    <input type="number" name="stock" class="form-control" value="{{ book.stock }}" required>
+                </div>
+                
+                <div class="d-flex justify-content-between">
+                    <a href="/" class="btn btn-secondary">Cancel & Go Back</a>
+                    <button type="submit" class="btn btn-warning">Save Changes</button>
+                </div>
+                
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
